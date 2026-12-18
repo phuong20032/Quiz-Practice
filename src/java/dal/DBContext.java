@@ -26,9 +26,12 @@ public class DBContext {
         // For example : StudentDBContext extends DBContext , 
         //where StudentDBContext is located in dal package, 
         try {
-            String user = "sa";
-            String pass = "123";
-            String url = "jdbc:sqlserver://localhost\\SQLEXPRESS01:1433;databaseName=SWP391_G4";
+            String user = System.getenv().getOrDefault("DB_USER", "sa");
+            String pass = System.getenv().getOrDefault("DB_PASSWORD", "123");
+            String host = System.getenv().getOrDefault("DB_HOST", "localhost");
+            String port = System.getenv().getOrDefault("DB_PORT", "1433");
+            String db = System.getenv().getOrDefault("DB_NAME", "SWP391_G4");
+            String url = "jdbc:sqlserver://" + host + ":" + port + ";databaseName=" + db;
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
             connection = DriverManager.getConnection(url, user, pass);
         } catch (ClassNotFoundException | SQLException ex) {
