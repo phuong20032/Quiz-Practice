@@ -5,7 +5,7 @@
 package Utils;
 
 import java.security.MessageDigest;
-import org.apache.tomcat.util.codec.binary.Base64;
+import java.util.Base64;
 
 /**
  *
@@ -23,7 +23,7 @@ public class EncodePassword {
         try {
             byte[] dataByte = str.getBytes("UTF-8");
             MessageDigest md = MessageDigest.getInstance("SHA-1");
-            result = Base64.encodeBase64String(md.digest(dataByte));
+            result = Base64.getEncoder().encodeToString(md.digest(dataByte));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -33,7 +33,7 @@ public class EncodePassword {
     public static String decode(String hashedStr) {
         String decodedStr = null;
         try {
-            byte[] decodedBytes = Base64.decodeBase64(hashedStr);
+            byte[] decodedBytes = Base64.getDecoder().decode(hashedStr);
             decodedStr = new String(decodedBytes);
         } catch (Exception e) {
             e.printStackTrace();
